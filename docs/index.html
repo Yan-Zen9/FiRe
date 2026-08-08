@@ -2,65 +2,55 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Official implementation of FiRe: Fixed-Noise Refinement for Visual Counterfactual Explanations, accepted at BMVC 2026.">
-  <meta name="keywords" content="FiRe, visual counterfactual explanations, explainable AI, diffusion models, BMVC 2026">
-  <meta name="theme-color" content="#fffaf4">
-
+  <meta name="keywords" content="FiRe, Visual Counterfactual Explanations, BMVC 2026">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta property="og:type" content="website">
   <meta property="og:title" content="FiRe: Fixed-Noise Refinement for Visual Counterfactual Explanations">
   <meta property="og:description" content="Official implementation · BMVC 2026">
   <meta property="og:url" content="https://yan-zen9.github.io/FiRe/">
   <meta property="og:image" content="https://yan-zen9.github.io/FiRe/assets/og.png">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="FiRe · BMVC 2026">
-  <meta name="twitter:description" content="Fixed-Noise Refinement for Visual Counterfactual Explanations">
   <meta name="twitter:image" content="https://yan-zen9.github.io/FiRe/assets/og.png">
-
   <title>FiRe: Fixed-Noise Refinement for Visual Counterfactual Explanations</title>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Manrope:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro" rel="stylesheet">
   <link rel="stylesheet" href="./static/css/bulma.min.css">
+  <link rel="stylesheet" href="./static/css/fontawesome.all.min.css">
   <link rel="stylesheet" href="./static/css/index.css">
-  <link rel="icon" href="./static/images/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="./static/images/favicon.svg">
   <script defer src="./static/js/fontawesome.all.min.js"></script>
 </head>
 <body>
-  <section class="hero publication-header">
-    <div class="hero-body">
-      <div class="container is-max-desktop">
-        <div class="columns is-centered">
+
+<section class="hero">
+  <div class="hero-body">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered">
+        <div class="column has-text-centered">
+          <h1 class="title is-1 publication-title">FiRe: Fixed-Noise Refinement for Visual Counterfactual Explanations</h1>
+
+          <div class="is-size-5 publication-authors">
+            <span class="author-block">Yan Zeng,</span>
+            <span class="author-block">Changlu Guo,</span>
+            <span class="author-block">Oskar Kristoffersen,</span>
+            <span class="author-block">Anders Nymark Christensen,</span>
+            <span class="author-block">Morten Rieger Hannemose,</span>
+            <span class="author-block">Anders Dahl</span>
+          </div>
+
+          <div class="is-size-5 publication-authors">
+            <span class="author-block">Technical University of Denmark</span>
+          </div>
+
+          <div class="is-size-5 publication-authors">BMVC 2026</div>
+
           <div class="column has-text-centered">
-            <div class="venue-badge"><span></span> BMVC 2026</div>
-            <h1 class="title is-1 publication-title">
-              <span class="fire-word">FiRe</span>: Fixed-Noise Refinement for<br class="title-break">
-              Visual Counterfactual Explanations
-            </h1>
-
-            <div class="is-size-5 publication-authors" aria-label="Authors">
-              <span class="author-block">Yan Zeng,</span>
-              <span class="author-block">Changlu Guo,</span>
-              <span class="author-block">Oskar Kristoffersen,</span>
-              <span class="author-block">Anders Nymark Christensen,</span>
-              <span class="author-block">Morten Rieger Hannemose,</span>
-              <span class="author-block">Anders Dahl</span>
-            </div>
-
-            <div class="is-size-5 publication-affiliation">
-              Technical University of Denmark
-            </div>
-
             <div class="publication-links">
               <span class="link-block">
-                <span class="button is-normal is-rounded resource-button is-coming" aria-disabled="true" title="arXiv link will be added after release">
-                  <span class="icon"><i class="fas fa-file-alt"></i></span>
-                  <span>arXiv · Coming Soon</span>
-                </span>
-              </span>
-              <span class="link-block">
-                <a href="https://github.com/Yan-Zen9/FiRe" class="external-link button is-normal is-rounded resource-button" target="_blank" rel="noopener noreferrer">
+                <a href="https://github.com/Yan-Zen9/FiRe"
+                   class="external-link button is-normal is-rounded is-dark"
+                   target="_blank" rel="noopener noreferrer">
                   <span class="icon"><i class="fab fa-github"></i></span>
                   <span>Code</span>
                 </a>
@@ -70,175 +60,131 @@
         </div>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section class="hero teaser">
-    <div class="container is-max-desktop">
-      <div class="hero-body">
-        <figure class="paper-figure teaser-figure">
-          <img src="./assets/teaser.png" alt="FiRe visual counterfactual examples compared with prior methods" fetchpriority="high">
-        </figure>
-        <h2 class="subtitle has-text-centered teaser-caption">
-          <strong>Refine once, explain clearly.</strong>
-          FiRe replaces long reverse diffusion trajectories with efficient refinement at a single, fixed noise level.
-        </h2>
-      </div>
-    </div>
-  </section>
-
-  <section class="hero is-light is-small highlights" aria-label="Paper highlights">
+<section class="hero teaser">
+  <div class="container is-max-desktop">
     <div class="hero-body">
-      <div class="container is-max-desktop">
-        <div class="columns is-centered is-variable is-7 highlight-grid">
-          <div class="column has-text-centered">
-            <p class="highlight-value">~3×</p>
-            <p class="highlight-label">Faster inference</p>
-          </div>
-          <div class="column has-text-centered">
-            <p class="highlight-value">8×</p>
-            <p class="highlight-label">Fewer FLOPs</p>
-          </div>
-          <div class="column has-text-centered">
-            <p class="highlight-value">5 tasks</p>
-            <p class="highlight-label">Across 3 datasets</p>
-          </div>
+      <img src="./assets/teaser.png"
+           alt="FiRe visual counterfactual examples compared with prior methods">
+      <h2 class="subtitle has-text-centered">
+        <span class="dnerf">FiRe</span> generates localized visual counterfactual explanations through efficient fixed-noise refinement.
+      </h2>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Abstract</h2>
+        <div class="content has-text-justified">
+          <p>
+            Visual counterfactual explanations reveal how an image could be minimally changed to alter a model's decision. Existing diffusion-based approaches commonly edit along a long reverse denoising trajectory, coupling semantic editability with spatial control while repeatedly estimating clean images for classifier guidance.
+          </p>
+          <p>
+            We introduce <span class="dnerf">FiRe</span>, a fixed-noise refinement framework that maps the input to one intermediate noise level and iteratively optimizes the noisy state there. Pixel Mean Flow provides direct clean-image prediction, while dynamic dual masks, adaptive guidance, and early stopping keep edits localized and decision-relevant. Across five tasks on CelebA, CelebA-HQ, and CheXpert, FiRe delivers competitive or state-of-the-art counterfactual quality with substantially lower computational cost.
+          </p>
         </div>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <main>
-    <section class="section" id="abstract">
-      <div class="container is-max-desktop">
-        <div class="columns is-centered has-text-centered">
-          <div class="column is-four-fifths">
-            <p class="section-kicker">Overview</p>
-            <h2 class="title is-3">Abstract</h2>
-            <div class="content has-text-justified abstract-copy">
-              <p>
-                Visual counterfactual explanations reveal how an image could be minimally changed to alter a model's decision. Existing diffusion-based approaches commonly edit along a long reverse denoising trajectory, coupling semantic editability with spatial control while repeatedly estimating clean images for classifier guidance.
-              </p>
-              <p>
-                We introduce <strong>FiRe</strong>, a fixed-noise refinement framework that maps the input to one intermediate noise level and iteratively optimizes the noisy state there. Pixel Mean Flow provides direct clean-image prediction, while dynamic dual masks, adaptive guidance, and early stopping keep edits localized and decision-relevant. Across five tasks on CelebA, CelebA-HQ, and CheXpert, FiRe delivers competitive or state-of-the-art counterfactual quality with substantially lower computational cost.
-              </p>
-            </div>
-          </div>
+<section class="section">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-full-width">
+        <h2 class="title is-3">Method Overview</h2>
+        <div class="content has-text-justified">
+          <p>
+            FiRe replaces reverse-trajectory editing with iterative refinement at a single fixed noise level. Pixel Mean Flow directly predicts a clean image for classifier guidance, while dynamic dual masks control where changes accumulate and where they become visible.
+          </p>
+          <img src="./assets/method.png"
+               alt="Overview of the FiRe fixed-noise refinement framework"
+               loading="lazy">
         </div>
       </div>
-    </section>
+    </div>
+  </div>
+</section>
 
-    <section class="section paper-section soft-section" id="method">
-      <div class="container is-max-desktop">
-        <div class="columns is-centered has-text-centered">
-          <div class="column is-full-width">
-            <p class="section-kicker">How it works</p>
-            <h2 class="title is-3">Fixed-Noise Refinement</h2>
-            <div class="content section-intro">
-              <p>
-                FiRe decouples counterfactual optimization from the reverse diffusion schedule. A one-step clean prediction keeps classifier feedback direct, while two complementary masks govern where changes accumulate and where they become visible.
-              </p>
-            </div>
-            <figure class="paper-figure figure-card">
-              <img src="./assets/method.png" alt="Overview of the FiRe fixed-noise refinement framework" loading="lazy">
-            </figure>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section paper-section" id="efficiency">
-      <div class="container is-max-desktop">
-        <div class="columns is-vcentered is-variable is-7">
-          <div class="column is-4">
-            <p class="section-kicker">Less compute, same goal</p>
-            <h2 class="title is-3">Built for Efficiency</h2>
-            <div class="content">
-              <p>
-                Compute scales with a compact sequence of refinement updates rather than an entire denoising trajectory. On CelebA Smile, FiRe generates 1,000 counterfactuals in <strong>6.37 minutes</strong> with <strong>1.28 PFLOPs</strong>.
-              </p>
-              <div class="metric-note">
-                <span>Fast</span><span>Localized</span><span>Photorealistic</span>
-              </div>
-            </div>
-          </div>
-          <div class="column is-8">
-            <figure class="paper-figure figure-card compact-card">
-              <img src="./assets/efficiency.png" alt="Runtime, memory, and computational cost comparison for FiRe and baselines" loading="lazy">
-            </figure>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section paper-section soft-section" id="results">
-      <div class="container is-max-desktop">
-        <div class="columns is-centered has-text-centered">
-          <div class="column is-full-width">
-            <p class="section-kicker">Results</p>
-            <h2 class="title is-3">Counterfactuals Across Domains</h2>
-            <div class="content section-intro">
-              <p>
-                FiRe produces targeted visual evidence across facial attributes and medical imaging while preserving content unrelated to the classifier's decision.
-              </p>
-            </div>
-            <figure class="paper-figure figure-card">
-              <img src="./assets/qualitative.png" alt="Qualitative FiRe results on CelebA, CelebA-HQ, and CheXpert" loading="lazy">
-            </figure>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section paper-section" id="ablation">
-      <div class="container is-max-desktop">
-        <div class="columns is-centered has-text-centered">
-          <div class="column is-full-width">
-            <p class="section-kicker">Analysis</p>
-            <h2 class="title is-3">What Makes FiRe Work</h2>
-            <div class="content section-intro">
-              <p>
-                The build-up study isolates the contribution of direct clean-image prediction, fixed-noise optimization, dynamic dual masks, adaptive guidance, and early stopping.
-              </p>
-            </div>
-            <figure class="paper-figure figure-card">
-              <img src="./assets/ablation.png" alt="FiRe component ablation and difference map analysis" loading="lazy">
-            </figure>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section release-section" id="release">
-      <div class="container is-max-desktop">
-        <div class="release-card has-text-centered">
-          <p class="section-kicker">Official implementation</p>
-          <h2 class="title is-3">Explore FiRe on GitHub</h2>
-          <p>Training and evaluation instructions are available in the repository. The arXiv link and citation will be added after the paper release.</p>
-          <a href="https://github.com/Yan-Zen9/FiRe" class="button is-medium is-rounded resource-button release-button" target="_blank" rel="noopener noreferrer">
-            <span class="icon"><i class="fab fa-github"></i></span>
-            <span>View Code</span>
-          </a>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="footer">
-    <div class="container">
-      <div class="columns is-centered">
-        <div class="column is-8">
-          <div class="content has-text-centered footer-copy">
-            <p><strong>FiRe</strong> · Fixed-Noise Refinement for Visual Counterfactual Explanations · BMVC 2026</p>
+<section class="hero is-light is-small">
+  <div class="hero-body">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered has-text-centered">
+        <div class="column is-full-width">
+          <h2 class="title is-3">Efficiency</h2>
+          <div class="content has-text-justified">
             <p>
-              This website is licensed under a
-              <a rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank">CC BY-SA 4.0 License</a>.
-              Website template adapted from
-              <a href="https://nerfies.github.io" target="_blank" rel="noopener noreferrer">Nerfies</a>.
+              FiRe generates 1,000 counterfactuals on CelebA Smile in 6.37 minutes with 1.28 PFLOPs, achieving approximately 3× faster inference and 8× fewer FLOPs than the strongest recent baseline.
             </p>
+            <img src="./assets/efficiency.png"
+                 alt="Runtime, memory, and computational cost comparison"
+                 loading="lazy">
           </div>
         </div>
       </div>
     </div>
-  </footer>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-full-width">
+        <h2 class="title is-3">Visual Results</h2>
+        <div class="content has-text-justified">
+          <p>
+            Qualitative results on CelebA, CelebA-HQ, and CheXpert show targeted counterfactual changes while preserving content unrelated to the classifier's decision.
+          </p>
+          <img src="./assets/qualitative.png"
+               alt="Qualitative FiRe results on CelebA, CelebA-HQ, and CheXpert"
+               loading="lazy">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-full-width">
+        <h2 class="title is-3">Ablation Study</h2>
+        <div class="content has-text-justified">
+          <p>
+            The build-up study isolates the contributions of direct clean-image prediction, fixed-noise optimization, dynamic dual masks, adaptive guidance, and early stopping.
+          </p>
+          <img src="./assets/ablation.png"
+               alt="FiRe component ablation and difference map analysis"
+               loading="lazy">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="columns is-centered">
+      <div class="column is-8">
+        <div class="content">
+          <p>
+            This website is licensed under a
+            <a rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/">Creative Commons Attribution-ShareAlike 4.0 International License</a>.
+          </p>
+          <p>
+            This website uses the template from
+            <a href="https://github.com/nerfies/nerfies.github.io">Nerfies</a>.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
 </body>
 </html>
