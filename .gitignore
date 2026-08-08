@@ -1,0 +1,37 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# OS-generated files
+.DS_Store
+
+# Virtual environments
+.venv
+.env
+.env.*
+
+# Test artifacts
+.pytest_cache/
+htmlcov/
+.coverage
+
+# IDE settings
+.vscode/
+.idea/
+.trae/
+
+# Project artifacts (large files)
+logs/
+checkpoints/
+results/
+outputs/
+data/
+*.pt
+*.pth
+
+# Experiment tracking
+wandb/
