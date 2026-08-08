@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f5f2eb" />
+    <meta
+      name="description"
+      content="FiRe is a fixed-noise refinement framework for efficient, localized visual counterfactual explanations. Accepted at BMVC 2026."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="FiRe — Fixed-Noise Refinement" />
+    <meta
+      property="og:description"
+      content="Counterfactual explanations without the reverse trajectory. Official BMVC 2026 project page."
+    />
+    <meta property="og:url" content="https://yan-zen9.github.io/FiRe/" />
+    <meta property="og:image" content="https://yan-zen9.github.io/FiRe/assets/og.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="FiRe — Fixed-Noise Refinement" />
+    <meta
+      name="twitter:description"
+      content="Counterfactual explanations without the reverse trajectory. Accepted at BMVC 2026."
+    />
+    <meta name="twitter:image" content="https://yan-zen9.github.io/FiRe/assets/og.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <title>FiRe — Fixed-Noise Refinement for Visual Counterfactual Explanations</title>
+  </head>
+  <body>
+    <div class="noise" aria-hidden="true"></div>
+    <header class="site-header">
+      <a class="wordmark" href="#top" aria-label="FiRe home">
+        <span class="wordmark-flare" aria-hidden="true"></span>
+        FiRe
+      </a>
+      <nav aria-label="Primary navigation">
+        <a href="#idea">Idea</a>
+        <a href="#method">Method</a>
+        <a href="#results">Results</a>
+        <a class="nav-code" href="https://github.com/Yan-Zen9/FiRe" target="_blank" rel="noreferrer">
+          Code <span aria-hidden="true">↗</span>
+        </a>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero shell">
+        <div class="hero-copy reveal">
+          <div class="eyebrow-row">
+            <span class="venue-pill">BMVC 2026</span>
+            <span class="status-dot"><i aria-hidden="true"></i> Accepted paper</span>
+          </div>
+          <p class="hero-kicker">Counterfactuals without the reverse trajectory.</p>
+          <h1>
+            <span class="title-fire">FiRe</span>
+            <span>Fixed-Noise Refinement for Visual Counterfactual Explanations</span>
+          </h1>
+          <p class="hero-summary">
+            FiRe holds the noise level fixed and refines the same editable state—producing
+            clean classifier-facing predictions, tighter spatial control, and substantially
+            faster visual explanations.
+          </p>
+
+          <div class="authors" aria-label="Authors">
+            <p>
+              <span>Yan Zeng</span><span>Changlu Guo</span><span>Oskar Kristoffersen</span>
+              <span>Anders Nymark Christensen</span><span>Morten Rieger Hannemose</span>
+              <span>Anders Dahl</span>
+            </p>
+            <p class="affiliation">Technical University of Denmark</p>
+          </div>
+
+          <div class="hero-actions">
+            <a class="button button-primary" href="https://github.com/Yan-Zen9/FiRe" target="_blank" rel="noreferrer">
+              <span class="button-icon" aria-hidden="true">⌘</span>
+              View code
+              <span aria-hidden="true">↗</span>
+            </a>
+            <span class="button button-muted" aria-disabled="true" title="arXiv link coming soon">
+              <span class="button-icon" aria-hidden="true">α</span>
+              arXiv
+              <small>coming soon</small>
+            </span>
+          </div>
+        </div>
+
+        <div class="hero-signal reveal" aria-hidden="true">
+          <div class="signal-topline">
+            <span>fixed state</span>
+            <span>t = 0.40</span>
+          </div>
+          <div class="signal-field">
+            <span class="signal-ring ring-one"></span>
+            <span class="signal-ring ring-two"></span>
+            <span class="signal-ring ring-three"></span>
+            <span class="signal-core"></span>
+            <span class="signal-orbit orbit-one"></span>
+            <span class="signal-orbit orbit-two"></span>
+            <span class="signal-label label-input">input</span>
+            <span class="signal-label label-refine">refine × K</span>
+            <span class="signal-label label-output">counterfactual</span>
+          </div>
+          <div class="signal-footer">
+            <span><i></i> dynamic mask</span>
+            <span>same ε · every step</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="teaser shell reveal" aria-labelledby="teaser-title">
+        <div class="section-index">01 / LOCALITY</div>
+        <div class="teaser-heading">
+          <h2 id="teaser-title">Change the decision.<br />Keep everything else.</h2>
+          <p>
+            FiRe concentrates visible edits on classifier-relevant evidence. On the smile task,
+            it reaches the lowest FID while producing the cleanest and most localized difference map.
+          </p>
+        </div>
+        <figure class="paper-figure hero-figure">
+          <img
+            src="assets/teaser.png"
+            alt="Comparison of original image, DiME, MaskDiME, and FiRe counterfactuals with saliency and difference maps"
+            width="2000"
+            height="1125"
+          />
+          <figcaption>
+            FiRe modifies the classifier-relevant mouth region while preserving identity and background structure.
+          </figcaption>
+        </figure>
+      </section>
+
+      <section class="idea section-dark" id="idea">
+        <div class="shell">
+          <div class="section-index light">02 / THE IDEA</div>
+          <div class="idea-grid">
+            <div class="reveal">
+              <p class="overline">A different trajectory</p>
+              <h2>Stay at one noise level.<br /><em>Refine what matters.</em></h2>
+            </div>
+            <div class="idea-copy reveal">
+              <p class="lead">
+                Existing DDPM methods edit along changing reverse timesteps. FiRe instead maps
+                the input to one intermediate noise level and repeatedly updates that same state.
+              </p>
+              <p>
+                Pixel Mean Flow predicts a clean image in one step for classifier guidance. FiRe’s
+                controls then decide where edits accumulate, which changes become visible, and when
+                refinement should stop.
+              </p>
+            </div>
+          </div>
+
+          <div class="mechanism-grid">
+            <article class="mechanism reveal">
+              <span class="mechanism-number">01</span>
+              <h3>Fixed-noise refinement</h3>
+              <p>Preserves semantic editability without traversing a long reverse trajectory.</p>
+              <div class="mechanism-line"><i></i><i></i><i></i><i></i></div>
+            </article>
+            <article class="mechanism reveal">
+              <span class="mechanism-number">02</span>
+              <h3>Dynamic dual masks</h3>
+              <p>Separates noisy-state edit continuity from clean-image visibility control.</p>
+              <div class="mask-glyph" aria-hidden="true"><i></i><b></b></div>
+            </article>
+            <article class="mechanism reveal">
+              <span class="mechanism-number">03</span>
+              <h3>Adaptive guidance</h3>
+              <p>Scales updates by progress and confidence, then stops once the decision flips.</p>
+              <div class="guidance-glyph" aria-hidden="true"><i></i></div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="method shell" id="method">
+        <div class="section-index">03 / METHOD</div>
+        <div class="section-heading reveal">
+          <p class="overline">One state, iterative control</p>
+          <h2>A clean prediction at every refinement step.</h2>
+          <p>
+            The hard mask preserves the accumulated edit region in the noisy state; the soft mask
+            restricts what becomes visible in the clean image. Early stopping prevents over-editing.
+          </p>
+        </div>
+        <figure class="paper-figure method-figure reveal">
+          <img
+            src="assets/method.png"
+            alt="FiRe method overview showing fixed-noise iterative refinement, dual masks, one-step prediction, and early stopping"
+            width="2000"
+            height="1125"
+            loading="lazy"
+          />
+          <figcaption>Overview of the FiRe fixed-noise refinement pipeline.</figcaption>
+        </figure>
+      </section>
+
+      <section class="metrics" id="results">
+        <div class="shell">
+          <div class="section-index">04 / EFFICIENCY</div>
+          <div class="metric-intro reveal">
+            <p class="overline">Fast enough to explain at scale</p>
+            <h2>Less trajectory.<br />More explanation.</h2>
+          </div>
+          <div class="metric-cards">
+            <article class="metric-card accent reveal">
+              <strong>3×</strong>
+              <span>faster inference</span>
+              <p>than the strongest recent baseline on the CelebA Smile benchmark.</p>
+            </article>
+            <article class="metric-card reveal">
+              <strong>8×</strong>
+              <span>fewer FLOPs</span>
+              <p>1.28 PFLOPs for 1,000 counterfactual explanations.</p>
+            </article>
+            <article class="metric-card reveal">
+              <strong>5</strong>
+              <span>tasks</span>
+              <p>evaluated across CelebA, CelebA-HQ, and CheXpert.</p>
+            </article>
+          </div>
+          <figure class="paper-figure efficiency-figure reveal">
+            <img
+              src="assets/efficiency.png"
+              alt="Runtime, FID, GPU memory, and FLOPs comparison between FiRe and visual counterfactual baselines"
+              width="2592"
+              height="995"
+              loading="lazy"
+            />
+            <figcaption>
+              FiRe occupies the quality-efficiency frontier: 6.37 minutes and 1.28 PFLOPs for 1,000 explanations.
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="qualitative section-dark">
+        <div class="shell">
+          <div class="section-index light">05 / ACROSS DOMAINS</div>
+          <div class="section-heading light reveal">
+            <p class="overline">Faces to medical images</p>
+            <h2>Localized changes.<br />Preserved structure.</h2>
+            <p>
+              Across facial attributes and medical shortcut removal, FiRe changes the target evidence
+              while retaining non-target appearance and surrounding anatomy.
+            </p>
+          </div>
+          <figure class="paper-figure result-figure reveal">
+            <img
+              src="assets/qualitative.png"
+              alt="Qualitative FiRe and MaskDiME results on CelebA, CelebA-HQ, and CheXpert"
+              width="1949"
+              height="1181"
+              loading="lazy"
+            />
+          </figure>
+        </div>
+      </section>
+
+      <section class="ablation shell">
+        <div class="section-index">06 / ABLATION</div>
+        <div class="ablation-grid">
+          <div class="section-heading reveal">
+            <p class="overline">Each control has a job</p>
+            <h2>From broad edits to precise evidence.</h2>
+            <p>
+              Fixed-noise refinement reduces drift. FiRe masks focus the selected region. Adaptive
+              guidance and early stopping remove unnecessary updates while preserving a valid counterfactual.
+            </p>
+          </div>
+          <figure class="paper-figure reveal">
+            <img
+              src="assets/ablation.png"
+              alt="Qualitative ablation from PMF one-step and reverse variants to the complete FiRe method"
+              width="2214"
+              height="680"
+              loading="lazy"
+            />
+          </figure>
+        </div>
+      </section>
+
+      <section class="abstract-section">
+        <div class="shell abstract-grid">
+          <div>
+            <div class="section-index">07 / ABSTRACT</div>
+            <h2 class="reveal">The short version.</h2>
+          </div>
+          <div class="abstract-copy reveal">
+            <p>
+              Visual counterfactual explanations should change a classifier decision through realistic,
+              localized edits while preserving decision-irrelevant content. Reverse-trajectory DDPM methods
+              make semantic editability and spatial control difficult to balance, and obtaining clean images
+              for classifier guidance is either costly or approximate.
+            </p>
+            <p>
+              FiRe reframes the problem as refinement at a fixed noise level. With direct clean-image
+              prediction, dynamic dual masks, adaptive guidance, and early stopping, it delivers efficient
+              and localized counterfactual explanations across five tasks and three datasets.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="closing">
+        <div class="closing-glow" aria-hidden="true"></div>
+        <div class="shell closing-inner reveal">
+          <span class="venue-pill inverse">BMVC 2026</span>
+          <h2>Refine once.<br />Explain precisely.</h2>
+          <p>Official implementation and experiment configurations are available now.</p>
+          <div class="hero-actions centered">
+            <a class="button button-light" href="https://github.com/Yan-Zen9/FiRe" target="_blank" rel="noreferrer">
+              Explore the code <span aria-hidden="true">↗</span>
+            </a>
+            <span class="button button-ghost" aria-disabled="true">arXiv · coming soon</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="shell footer-inner">
+        <a class="wordmark footer-wordmark" href="#top">FiRe</a>
+        <p>Fixed-Noise Refinement for Visual Counterfactual Explanations</p>
+        <p>Technical University of Denmark · BMVC 2026</p>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>

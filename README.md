@@ -2,6 +2,8 @@
 
 Official PyTorch implementation of **FiRe: Fixed-Noise Refinement for Visual Counterfactual Explanations**, accepted at **BMVC 2026**.
 
+[**Project Page**](https://yan-zen9.github.io/FiRe/) · [**Code**](https://github.com/Yan-Zen9/FiRe) · **arXiv coming soon**
+
 FiRe generates localized visual counterfactual explanations by refining a fixed noisy state with classifier guidance and dynamically updated attribution masks. The implementation supports CelebA and CelebA-HQ experiments for age and smile attributes.
 
 > **Release status.** The source code and experiment configurations are available. Paper, pretrained checkpoints, and the final BibTeX entry will be added when they are ready for public release.
