@@ -2,23 +2,10 @@
 
 Official PyTorch implementation of **FiRe: Fixed-Noise Refinement for Visual Counterfactual Explanations**, accepted at **BMVC 2026**.
 
-[**Project Page**](https://yan-zen9.github.io/FiRe/) · [**Code**](https://github.com/Yan-Zen9/FiRe) · **arXiv coming soon**
+[![Paper](https://img.shields.io/badge/arXiv-Paper-b31b1b?logo=arxiv&logoColor=white)](https://arxiv.org/abs/XXXX.XXXXX)
+[![Project Page](https://img.shields.io/badge/Project-Page-4285F4?logo=googlechrome&logoColor=white)](https://yan-zen9.github.io/FiRe/)
 
-FiRe generates localized visual counterfactual explanations by refining a fixed noisy state with classifier guidance and dynamically updated attribution masks. The implementation supports CelebA and CelebA-HQ experiments for age and smile attributes.
-
-> **Release status.** The source code and experiment configurations are available. Paper, pretrained checkpoints, and the final BibTeX entry will be added when they are ready for public release.
-
-## Repository structure
-
-```text
-FiRe/
-├── CFgenerating/       # Counterfactual generation and mask refinement
-├── configs/            # CelebA and CelebA-HQ experiment configurations
-├── scripts/            # Training, evaluation, generation, and visualization tools
-├── src/pmf/            # Pixel Mean Flow backbone and optimization code
-├── pyproject.toml
-└── requirements.txt
-```
+FiRe generates localized visual counterfactual explanations by refining a fixed noisy state with classifier guidance and dynamically updated attribution masks, built on a one-step Pixel Mean Flow (pMF) backbone. The repository supports CelebA (128×128) and CelebA-HQ (256×256) experiments for the age and smile attributes.
 
 ## Installation
 
@@ -35,52 +22,36 @@ pip install -r requirements.txt
 pip install -e .
 ```
 
-## Data preparation
+## Quick start
 
-Training data should use one directory per class. Counterfactual generation currently expects exactly two class directories:
+### 1. Download pretrained weights
 
-```text
-data/celeba/age/
-├── train/
-│   ├── old/
-│   └── young/
-└── val/
-    ├── old/
-    └── young/
-```
-
-For smile experiments, use analogous `non-smile/` and `smile/` directories. Update the `paths.data_path` entry in the selected YAML configuration when using another location.
-
-## Training
-
-The repository provides configurations for four settings:
-
-- CelebA 128 × 128: age and smile
-- CelebA-HQ 256 × 256: age and smile
-
-Single-process training:
+**pMF backbones** — all four checkpoints are hosted on Hugging Face at [DapaoZeng/FiRe](https://huggingface.co/DapaoZeng/FiRe):
 
 ```bash
-python scripts/train.py --config configs/pMF-CelebA128-age.yaml
+hf download DapaoZeng/FiRe --local-dir checkpoints/pmf
 ```
 
-Distributed training with eight GPUs:
+| File | Backbone | Dataset | Resolution |
+|---|---|---|---|
+| `pmf-celeba128-age.pt` | DiT-B/8 | CelebA (young/old) | 128×128 |
+| `pmf-celeba128-smile.pt` | DiT-B/8 | CelebA (smile/non-smile) | 128×128 |
+| `pmf-celebahq256-age.pt` | DiT-B/16 | CelebA-HQ (young/old) | 256×256 |
+| `pmf-celebahq256-smile.pt` | DiT-B/16 | CelebA-HQ (smile/non-smile) | 256×256 |
 
-```bash
-torchrun --standalone --nproc_per_node=8 \
-  scripts/train.py --config configs/pMF-CelebA128-age.yaml
-```
+**Classifiers under explanation** — we use the same pretrained classifiers as [ACE](https://github.com/guillaumejs2403/ACE):
 
-To resume training, add `--resume /path/to/checkpoint.pt`. The shell scripts in `scripts/` are SLURM examples and can be configured through environment variables for a particular cluster.
+- **CelebA**: DenseNet classifier from the DiME release on Hugging Face — [guillaumejs2403/DiME](https://huggingface.co/guillaumejs2403/DiME).
+- **CelebA-HQ**: download `checkpoints_decision_densenet.tar.gz` from the [STEEX releases](https://github.com/valeoai/STEEX/releases) and use `celebamaskhq/checkpoint.tar`.
 
-## Counterfactual generation
+### 2. Inference: generate counterfactuals
 
-The input directory must contain two class folders. A minimal CelebA age example is:
+The input directory must contain one folder per class (e.g. `young/` and `old/`). A minimal CelebA age example:
 
 ```bash
 python CFgenerating/generate_cf.py \
   --config configs/pMF-CelebA128-age.yaml \
-  --checkpoint checkpoints/fire_celeba128_age.pt \
+  --checkpoint checkpoints/pmf/pmf-celeba128-age.pt \
   --classifier_checkpoint checkpoints/celeba_classifier.pth \
   --classifier_query_label 39 \
   --image_dir data/celeba/age/val \
@@ -103,33 +74,36 @@ python CFgenerating/generate_cf.py \
   --dynamic_mask
 ```
 
-Generated samples, panels, masks, and metadata are written beneath `--output_dir`.
+Query labels follow the CelebA attribute indices: `39` (Young) for age, `31` (Smiling) for smile. Generated samples, panels, masks, and metadata are written beneath `--output_dir`. Ready-to-use SLURM examples are provided in `scripts/cf_celeba_age.sh` and `scripts/cf_celeba_smile.sh`.
 
-## Unconditional evaluation
+### 3. Evaluation
+
+Our evaluation protocol (FID, sFID, FVA, FS, MNAC, CD, COUT, flip rate) follows [ACE](https://github.com/guillaumejs2403/ACE): we use the evaluation code from the ACE repository together with the evaluation model weights linked there:
+
+- **CelebA oracle**: [guillaumejs2403/DiME](https://huggingface.co/guillaumejs2403/DiME) on Hugging Face.
+- **CelebA-HQ oracle**: `checkpoints_oracle_attribute.tar.gz` (`celebamaskhq/checkpoint.tar`) from the [STEEX releases](https://github.com/valeoai/STEEX/releases).
+- **FVA / FS backbones**: [VGGFace2 `resnet50_ft`](https://github.com/cydonia999/VGGFace2-pytorch) and the [SimSiam ResNet-50 (batch size 256)](https://github.com/facebookresearch/simsiam#models-and-logs).
+
+### 4. Training
+
+**pMF backbone** — train from scratch with one of the four provided configurations:
 
 ```bash
-python scripts/eval.py \
-  --config configs/pMF-CelebA128-age.yaml \
-  --checkpoint checkpoints/fire_celeba128_age.pt \
-  --output_dir outputs/evaluation \
-  --num_samples 100 \
-  --batch_size 16 \
-  --num_steps 1
+# single GPU
+python scripts/train.py --config configs/pMF-CelebA128-age.yaml
+
+# 8 GPUs
+torchrun --standalone --nproc_per_node=8 \
+  scripts/train.py --config configs/pMF-CelebA128-age.yaml
 ```
 
-Run `python scripts/eval.py --help` for multi-checkpoint evaluation and FID options.
+Add `--resume /path/to/checkpoint.pt` to resume. SLURM examples for all four settings are in `scripts/train_*.sh`; sampling quality of intermediate checkpoints can be checked with `scripts/eval.py`.
 
-## Checkpoints and paper
+**Classifiers** — we do not retrain classifiers. To train your own, follow [DiME](https://github.com/guillaumejs2403/DiME) (CelebA) or [STEEX](https://github.com/valeoai/STEEX) (CelebA-HQ DecisionDensenet) and pass the resulting checkpoint via `--classifier_checkpoint`.
 
-Pretrained checkpoints and the paper link will be posted here. Large checkpoints are intentionally excluded from Git and should be distributed through a release or model-hosting service.
+## Datasets
 
-## Citation
-
-Please cite the BMVC 2026 paper. The final BibTeX entry will be added after the proceedings metadata is available.
-
-## Acknowledgements
-
-This implementation builds on the Pixel Mean Flow (pMF) codebase and its one-step, latent-free image-generation formulation. We thank the pMF authors and the developers of the open-source libraries used in this project.
+We use [CelebA](https://mmlab.ie.cuhk.edu.hk/projects/CelebA.html) (128×128) and [CelebA-HQ](https://github.com/switchablenorms/CelebAMask-HQ) (256×256) for the age and smile attributes. Dataset download and preparation follow [ACE](https://github.com/guillaumejs2403/ACE) / [DiME](https://github.com/guillaumejs2403/DiME).
 
 ## License
 
