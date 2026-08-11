@@ -5,7 +5,7 @@ Official PyTorch implementation of **FiRe: Fixed-Noise Refinement for Visual Cou
 [![Paper](https://img.shields.io/badge/arXiv-Paper-b31b1b?logo=arxiv&logoColor=white)](https://arxiv.org/abs/2608.08664)
 [![Project Page](https://img.shields.io/badge/Project-Page-4285F4?logo=googlechrome&logoColor=white)](https://yan-zen9.github.io/FiRe/)
 
-FiRe generates localized visual counterfactual explanations by refining a fixed noisy state with classifier guidance and dynamically updated attribution masks, built on a one-step Pixel Mean Flow (pMF) backbone. The repository supports CelebA (128×128) and CelebA-HQ (256×256) experiments for the age and smile attributes.
+FiRe generates localized visual counterfactual explanations by refining a fixed noisy state with classifier guidance and dynamically updated attribution masks, built on a one-step Pixel Mean Flow (pMF) backbone. The repository supports CelebA (128×128) and CelebA-HQ (256×256) experiments for the age and smile attributes, and CheXpert (512×512) for the pacemaker attribute.
 
 ## Installation
 
@@ -26,7 +26,7 @@ pip install -e .
 
 ### 1. Download pretrained weights
 
-**pMF backbones** — all four checkpoints are hosted on Hugging Face at [DapaoZeng/FiRe](https://huggingface.co/DapaoZeng/FiRe):
+**pMF backbones** — all checkpoints are hosted on Hugging Face at [DapaoZeng/FiRe](https://huggingface.co/DapaoZeng/FiRe):
 
 ```bash
 hf download DapaoZeng/FiRe --local-dir checkpoints/pmf
@@ -38,11 +38,13 @@ hf download DapaoZeng/FiRe --local-dir checkpoints/pmf
 | `pmf-celeba128-smile.pt` | DiT-B/8 | CelebA (smile/non-smile) | 128×128 |
 | `pmf-celebahq256-age.pt` | DiT-B/16 | CelebA-HQ (young/old) | 256×256 |
 | `pmf-celebahq256-smile.pt` | DiT-B/16 | CelebA-HQ (smile/non-smile) | 256×256 |
+| `pmf-chexpert512-pacemaker.pt` | DiT-B/32 | CheXpert (pacemaker/no pacemaker) | 512×512 |
 
-**Classifiers under explanation** — we use the same pretrained classifiers as [ACE](https://github.com/guillaumejs2403/ACE):
+**Classifiers under explanation** — for CelebA and CelebA-HQ we use the same pretrained classifiers as [ACE](https://github.com/guillaumejs2403/ACE):
 
 - **CelebA**: DenseNet classifier from the DiME release on Hugging Face — [guillaumejs2403/DiME](https://huggingface.co/guillaumejs2403/DiME).
 - **CelebA-HQ**: download `checkpoints_decision_densenet.tar.gz` from the [STEEX releases](https://github.com/valeoai/STEEX/releases) and use `celebamaskhq/checkpoint.tar`.
+- **CheXpert**: our DenseNet-121 pacemaker classifier, hosted in the same Hugging Face repository as `chexpert512-classifier.pt`.
 
 ### 2. Inference: generate counterfactuals
 
@@ -103,7 +105,7 @@ Add `--resume /path/to/checkpoint.pt` to resume. SLURM examples for all four set
 
 ## Datasets
 
-We use [CelebA](https://mmlab.ie.cuhk.edu.hk/projects/CelebA.html) (128×128) and [CelebA-HQ](https://github.com/switchablenorms/CelebAMask-HQ) (256×256) for the age and smile attributes. Dataset download and preparation follow [ACE](https://github.com/guillaumejs2403/ACE) / [DiME](https://github.com/guillaumejs2403/DiME).
+We use [CelebA](https://mmlab.ie.cuhk.edu.hk/projects/CelebA.html) (128×128) and [CelebA-HQ](https://github.com/switchablenorms/CelebAMask-HQ) (256×256) for the age and smile attributes, and [CheXpert](https://stanfordmlgroup.github.io/competitions/chexpert/) (512×512) for the pacemaker attribute. CelebA / CelebA-HQ download and preparation follow [ACE](https://github.com/guillaumejs2403/ACE) / [DiME](https://github.com/guillaumejs2403/DiME); CheXpert requires registration on the Stanford AIMI website.
 
 ## License
 
