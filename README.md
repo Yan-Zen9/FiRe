@@ -107,6 +107,20 @@ Add `--resume /path/to/checkpoint.pt` to resume. SLURM examples for all four set
 
 We use [CelebA](https://mmlab.ie.cuhk.edu.hk/projects/CelebA.html) (128×128) and [CelebA-HQ](https://github.com/switchablenorms/CelebAMask-HQ) (256×256) for the age and smile attributes, and [CheXpert](https://stanfordmlgroup.github.io/competitions/chexpert/) (512×512) for the pacemaker attribute. CelebA / CelebA-HQ download and preparation follow [ACE](https://github.com/guillaumejs2403/ACE) / [DiME](https://github.com/guillaumejs2403/DiME); CheXpert requires registration on the Stanford AIMI website.
 
+## BibTeX
+
+```bibtex
+@misc{zeng2026firefixednoiserefinementvisual,
+      title={FiRe: Fixed-Noise Refinement for Visual Counterfactual Explanations},
+      author={Yan Zeng and Changlu Guo and Oskar Kristoffersen and Anders Nymark Christensen and Morten Rieger Hannemose and Anders Bjorholm Dahl},
+      year={2026},
+      eprint={2608.08664},
+      archivePrefix={arXiv},
+      primaryClass={cs.CV},
+      url={https://arxiv.org/abs/2608.08664},
+}
+```
+
 ## License
 
 License information will be added after the release terms for the project and its upstream components have been confirmed.
