@@ -2,7 +2,8 @@
 
 Official PyTorch implementation of **FiRe: Fixed-Noise Refinement for Visual Counterfactual Explanations**, accepted at **BMVC 2026**.
 
-[![Paper](https://img.shields.io/badge/arXiv-Paper-b31b1b?logo=arxiv&logoColor=white)](https://arxiv.org/abs/2608.08664)
+[![Paper](https://img.shields.io/badge/BMVC_2026-Paper-1f6feb)](https://www.bmva-archive.org.uk/bmvc/2026/assets/papers/00274.pdf)
+[![arXiv](https://img.shields.io/badge/arXiv-2608.08664-b31b1b?logo=arxiv&logoColor=white)](https://arxiv.org/abs/2608.08664)
 [![Project Page](https://img.shields.io/badge/Project-Page-4285F4?logo=googlechrome&logoColor=white)](https://yan-zen9.github.io/FiRe/)
 
 FiRe generates localized visual counterfactual explanations by refining a fixed noisy state with classifier guidance and dynamically updated attribution masks, built on a one-step Pixel Mean Flow (pMF) backbone. The repository supports CelebA (128×128) and CelebA-HQ (256×256) experiments for the age and smile attributes, and CheXpert (512×512) for the pacemaker attribute.
@@ -110,14 +111,14 @@ We use [CelebA](https://mmlab.ie.cuhk.edu.hk/projects/CelebA.html) (128×128) an
 ## BibTeX
 
 ```bibtex
-@misc{zeng2026firefixednoiserefinementvisual,
-      title={FiRe: Fixed-Noise Refinement for Visual Counterfactual Explanations},
-      author={Yan Zeng and Changlu Guo and Oskar Kristoffersen and Anders Nymark Christensen and Morten Rieger Hannemose and Anders Bjorholm Dahl},
-      year={2026},
-      eprint={2608.08664},
-      archivePrefix={arXiv},
-      primaryClass={cs.CV},
-      url={https://arxiv.org/abs/2608.08664},
+@inproceedings{zeng2026fire,
+  title     = {FiRe: Fixed-Noise Refinement for Visual Counterfactual Explanations},
+  author    = {Zeng, Yan and Guo, Changlu and Kristoffersen, Oskar and Christensen, Anders Nymark and Hannemose, Morten Rieger and Dahl, Anders Bjorholm},
+  booktitle = {British Machine Vision Conference (BMVC)},
+  publisher = {BMVA},
+  year      = {2026},
+  doi       = {10.5244/C.40.66},
+  url       = {https://doi.org/10.5244/C.40.66}
 }
 ```
 
